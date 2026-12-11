@@ -22,13 +22,13 @@ jobs:
     env:
       RepositoryBranch: ${{github.ref}}
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
     - name: Setup .NET Core
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v4.3.1
     - run: dotnet test
     - run: dotnet pack Meziantou.MsTestToXunitAnalyzer --configuration Release
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v4.6.2
       with:
         name: nuget
         if-no-files-found: error
